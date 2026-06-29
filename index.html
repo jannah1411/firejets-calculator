@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Firejets Print Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero" aria-labelledby="appTitle">
+      <div>
+        <p class="eyebrow">Firejets Print Pricing</p>
+        <h1 id="appTitle">Print Calculator</h1>
+      </div>
+      <p class="hero-copy">Fast quotation tool for namecard, banting/banner, flyers/brochure and sticker jobs.</p>
+    </section>
+
+    <section class="workspace">
+      <form class="panel calculator" id="calculatorForm">
+        <div class="section-heading">
+          <h2>Butiran Job</h2>
+          <button class="ghost-button" type="button" id="resetButton">Reset</button>
+        </div>
+
+        <div class="field-grid">
+          <label>
+            Item
+            <select id="itemType">
+              <option value="namecard">Namecard</option>
+              <option value="banner">Banting / Banner</option>
+              <option value="flyers">Flyers / Brochure</option>
+              <option value="sticker">Sticker</option>
+            </select>
+          </label>
+
+          <label>
+            Material / Size
+            <select id="materialPreset"></select>
+          </label>
+
+          <div class="size-field area-field">
+            <span class="field-label" id="sizeLabel">Size (feet)</span>
+            <div class="size-row">
+              <label>
+                Width
+                <input id="width" type="number" min="0" step="0.01" inputmode="decimal">
+              </label>
+              <span class="size-times">x</span>
+              <label>
+                Height
+                <input id="height" type="number" min="0" step="0.01" inputmode="decimal">
+              </label>
+            </div>
+          </div>
+
+          <label>
+            <span id="rateLabel">Rate / sq ft</span>
+            <input id="rate" type="number" min="0" step="0.01" inputmode="decimal">
+          </label>
+
+          <label>
+            Kuantiti
+            <input id="quantity" type="number" min="1" step="1" inputmode="numeric">
+          </label>
+
+          <label>
+            Kuantiti
+            <select id="quantitySelect"></select>
+          </label>
+
+          <label>
+            Harga Design
+            <input id="designCharge" type="number" min="0" step="0.01" inputmode="decimal">
+          </label>
+
+          <label class="markup-field">
+            Markup (%)
+            <input id="markupPercent" type="number" min="0" step="1" inputmode="decimal">
+          </label>
+
+          <label>
+            Rounding
+            <select id="rounding">
+              <option value="none">No rounding</option>
+              <option value="nearest-1">Nearest RM1</option>
+              <option value="nearest-5">Nearest RM5</option>
+              <option value="nearest-10">Nearest RM10</option>
+              <option value="up-1">Round up RM1</option>
+              <option value="up-5">Round up RM5</option>
+              <option value="up-10">Round up RM10</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="note-field">
+          Nota Material / Finishing
+          <textarea id="finishingNote" rows="4"></textarea>
+        </label>
+
+        <div class="quick-sizes area-field" aria-label="Common sizes">
+          <button type="button" data-size="2x5">2 x 5</button>
+          <button type="button" data-size="2x6">2 x 6</button>
+          <button type="button" data-size="3x6">3 x 6</button>
+          <button type="button" data-size="4x8">4 x 8</button>
+          <button type="button" data-size="8x8">8 x 8</button>
+        </div>
+
+        <div class="tier-box namecard-field" id="namecardTierBox" hidden>
+          <div class="tier-copy">
+            <strong>Namecard 54mm x 89mm</strong>
+            <span>Gloss Art Card 250gsm, 2 sides coated, matte laminate.</span>
+          </div>
+          <div class="tier-grid" aria-label="Business card cost tiers">
+            <span>100 pcs</span><strong>RM18.50</strong>
+            <span>200 pcs</span><strong>RM17.65</strong>
+            <span>300 pcs</span><strong>RM21.05</strong>
+            <span>500 pcs</span><strong>RM26.10</strong>
+            <span>1,000 pcs</span><strong>RM56.60</strong>
+            <span>2,000 pcs</span><strong>RM103.95</strong>
+          </div>
+        </div>
+
+        <div class="tier-box flyers-field" id="flyersTierBox" hidden>
+          <div class="tier-copy">
+            <strong>Flyers / Brochure</strong>
+            <span>Gloss Art Paper 100gsm. A5 dan A4 sudah ada harga kos; quantity ikut size yang dipilih.</span>
+          </div>
+          <div class="tier-grid" aria-label="Flyers size and quantity options">
+            <span>A6</span><strong>105mm x 148mm</strong>
+            <span>A5</span><strong>148mm x 210mm</strong>
+            <span>A4</span><strong>210mm x 297mm</strong>
+            <span>A3</span><strong>297mm x 420mm</strong>
+            <span>Qty</span><strong>A5: 600-10k / A4: 300-10k</strong>
+          </div>
+        </div>
+
+        <p class="error" id="errorMessage" role="alert"></p>
+      </form>
+
+      <aside class="panel result-card" aria-label="Quotation result">
+        <div>
+          <p class="eyebrow">Jumlah Harga</p>
+          <div class="total" id="totalPrice">RM27.75</div>
+          <p class="formula" id="formulaText">-</p>
+        </div>
+
+        <dl class="summary">
+          <div>
+            <dt>Item</dt>
+            <dd id="summaryItem">Namecard</dd>
+          </div>
+          <div>
+            <dt>Saiz</dt>
+            <dd id="summarySize">2 ft x 5 ft</dd>
+          </div>
+          <div>
+            <dt>Kuantiti / Area</dt>
+            <dd id="summaryArea">10.00 sq ft</dd>
+          </div>
+          <div>
+            <dt>Harga Item</dt>
+            <dd id="summaryPrint">RM18.50</dd>
+          </div>
+          <div class="markup-summary">
+            <dt>Markup</dt>
+            <dd id="summaryMarkup">RM9.25 (50%)</dd>
+          </div>
+          <div>
+            <dt>Harga Design</dt>
+            <dd id="summaryDesign">RM0.00</dd>
+          </div>
+        </dl>
+
+        <div class="note-box" id="summaryNote">54mm x 89mm, Gloss Art Card 250gsm, 2 sides coated, matte laminate.</div>
+
+        <div class="actions">
+          <button class="primary-button" type="button" id="copyWhatsapp">Copy WhatsApp Quotation</button>
+          <button class="secondary-button" type="button" id="copyInternal">Copy Internal Costing</button>
+          <p class="copy-status" id="copyStatus" aria-live="polite"></p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
